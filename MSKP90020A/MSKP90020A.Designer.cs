@@ -30,22 +30,23 @@
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MSKP90020A));
-            DevExpress.XtraCharts.XYDiagram xyDiagram3 = new DevExpress.XtraCharts.XYDiagram();
-            DevExpress.XtraCharts.ConstantLine constantLine3 = new DevExpress.XtraCharts.ConstantLine();
-            DevExpress.XtraCharts.Series series3 = new DevExpress.XtraCharts.Series();
-            DevExpress.XtraCharts.SideBySideBarSeriesLabel sideBySideBarSeriesLabel3 = new DevExpress.XtraCharts.SideBySideBarSeriesLabel();
-            DevExpress.XtraCharts.SideBySideBarSeriesView sideBySideBarSeriesView3 = new DevExpress.XtraCharts.SideBySideBarSeriesView();
-            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject5 = new DevExpress.Utils.SerializableAppearanceObject();
-            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject6 = new DevExpress.Utils.SerializableAppearanceObject();
-            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject7 = new DevExpress.Utils.SerializableAppearanceObject();
-            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject8 = new DevExpress.Utils.SerializableAppearanceObject();
-            DevExpress.XtraCharts.XYDiagram xyDiagram4 = new DevExpress.XtraCharts.XYDiagram();
-            DevExpress.XtraCharts.ConstantLine constantLine4 = new DevExpress.XtraCharts.ConstantLine();
-            DevExpress.XtraCharts.Series series4 = new DevExpress.XtraCharts.Series();
-            DevExpress.XtraCharts.SideBySideBarSeriesLabel sideBySideBarSeriesLabel4 = new DevExpress.XtraCharts.SideBySideBarSeriesLabel();
-            DevExpress.XtraCharts.SideBySideBarSeriesView sideBySideBarSeriesView4 = new DevExpress.XtraCharts.SideBySideBarSeriesView();
-            DevExpress.XtraCharts.ChartTitle chartTitle2 = new DevExpress.XtraCharts.ChartTitle();
+            DevExpress.XtraCharts.XYDiagram xyDiagram1 = new DevExpress.XtraCharts.XYDiagram();
+            DevExpress.XtraCharts.ConstantLine constantLine1 = new DevExpress.XtraCharts.ConstantLine();
+            DevExpress.XtraCharts.Series series1 = new DevExpress.XtraCharts.Series();
+            DevExpress.XtraCharts.SideBySideBarSeriesLabel sideBySideBarSeriesLabel1 = new DevExpress.XtraCharts.SideBySideBarSeriesLabel();
+            DevExpress.XtraCharts.SideBySideBarSeriesView sideBySideBarSeriesView1 = new DevExpress.XtraCharts.SideBySideBarSeriesView();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject1 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject2 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject3 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.Utils.SerializableAppearanceObject serializableAppearanceObject4 = new DevExpress.Utils.SerializableAppearanceObject();
+            DevExpress.XtraCharts.XYDiagram xyDiagram2 = new DevExpress.XtraCharts.XYDiagram();
+            DevExpress.XtraCharts.ConstantLine constantLine2 = new DevExpress.XtraCharts.ConstantLine();
+            DevExpress.XtraCharts.Series series2 = new DevExpress.XtraCharts.Series();
+            DevExpress.XtraCharts.SideBySideBarSeriesLabel sideBySideBarSeriesLabel2 = new DevExpress.XtraCharts.SideBySideBarSeriesLabel();
+            DevExpress.XtraCharts.SideBySideBarSeriesView sideBySideBarSeriesView2 = new DevExpress.XtraCharts.SideBySideBarSeriesView();
+            DevExpress.XtraCharts.ChartTitle chartTitle1 = new DevExpress.XtraCharts.ChartTitle();
             this.panTop = new JPlatform.Client.Controls6.PanelEx();
+            this.btnEmail = new DevExpress.XtraEditors.SimpleButton();
             this.txtPIC = new JPlatform.Client.Controls6.LabelEx();
             this.lbDateT = new JPlatform.Client.Controls6.LabelEx();
             this.cboMonthT = new JPlatform.Client.Controls6.DateEditEx();
@@ -96,6 +97,18 @@
             this.gvwDetail = new JPlatform.Client.Controls6.BandedGridViewEx();
             this.toolTipController1 = new DevExpress.Utils.ToolTipController(this.components);
             this.gridViewEx3 = new JPlatform.Client.Controls6.GridViewEx();
+            this.tlpSub = new System.Windows.Forms.Panel();
+            this.grdSub = new JPlatform.Client.Controls6.GridControlEx();
+            this.gvwSub = new JPlatform.Client.Controls6.BandedGridViewEx();
+            this.repositoryItemSpinEditEx5 = new JPlatform.Client.Controls6.RepositoryItemSpinEditEx();
+            this.repositoryItemSpinEditEx6 = new JPlatform.Client.Controls6.RepositoryItemSpinEditEx();
+            this.repositoryItemSpinEditEx7 = new JPlatform.Client.Controls6.RepositoryItemSpinEditEx();
+            this.repositoryItemSpinEditEx8 = new JPlatform.Client.Controls6.RepositoryItemSpinEditEx();
+            this.repositoryItemDateEditEx4 = new JPlatform.Client.Controls6.RepositoryItemDateEditEx();
+            this.repositoryItemDateEditEx5 = new JPlatform.Client.Controls6.RepositoryItemDateEditEx();
+            this.repositoryItemDateEditEx6 = new JPlatform.Client.Controls6.RepositoryItemDateEditEx();
+            this.repositoryItemCheckEditEx2 = new JPlatform.Client.Controls6.RepositoryItemCheckEditEx();
+            this.gridViewEx2 = new JPlatform.Client.Controls6.GridViewEx();
             ((System.ComponentModel.ISupportInitialize)(this.FormMessages)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.FoemComboInfo)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.BaseTextEditEx.Properties)).BeginInit();
@@ -107,10 +120,10 @@
             this.group2.SuspendLayout();
             this.tlpMain.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.chart1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(xyDiagram3)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(series3)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(sideBySideBarSeriesLabel3)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(sideBySideBarSeriesView3)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(xyDiagram1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(series1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(sideBySideBarSeriesLabel1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(sideBySideBarSeriesView1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.cboGroup.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.cboMonth.Properties.CalendarTimeProperties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.cboMonth.Properties)).BeginInit();
@@ -127,10 +140,10 @@
             this.pnSummary.SuspendLayout();
             this.pnChart.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.chartData)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(xyDiagram4)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(series4)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(sideBySideBarSeriesLabel4)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(sideBySideBarSeriesView4)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(xyDiagram2)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(series2)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(sideBySideBarSeriesLabel2)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(sideBySideBarSeriesView2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.panGrid3Base)).BeginInit();
             this.panGrid3Base.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.grdSummary)).BeginInit();
@@ -152,6 +165,21 @@
             ((System.ComponentModel.ISupportInitialize)(this.grdDetail)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.gvwDetail)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridViewEx3)).BeginInit();
+            this.tlpSub.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.grdSub)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.gvwSub)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemSpinEditEx5)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemSpinEditEx6)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemSpinEditEx7)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemSpinEditEx8)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemDateEditEx4)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemDateEditEx4.CalendarTimeProperties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemDateEditEx5)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemDateEditEx5.CalendarTimeProperties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemDateEditEx6)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemDateEditEx6.CalendarTimeProperties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemCheckEditEx2)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.gridViewEx2)).BeginInit();
             this.SuspendLayout();
             // 
             // BaseTextEditEx
@@ -162,12 +190,12 @@
             // panTop
             // 
             this.panTop.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            this.panTop.Controls.Add(this.btnEmail);
             this.panTop.Controls.Add(this.txtPIC);
             this.panTop.Controls.Add(this.lbDateT);
             this.panTop.Controls.Add(this.cboMonthT);
             this.panTop.Controls.Add(this.grpCboType);
             this.panTop.Controls.Add(this.btnUnconfirm);
-            this.panTop.Controls.Add(this.tlpMain);
             this.panTop.Controls.Add(this.btnConfirm);
             this.panTop.Controls.Add(this.lbGroup);
             this.panTop.Controls.Add(this.cboGroup);
@@ -183,12 +211,26 @@
             this.panTop.Controls.Add(this.cboFactory);
             this.panTop.Controls.Add(this.lbDate);
             this.panTop.Controls.Add(this.cboDate);
+            this.panTop.Controls.Add(this.tlpMain);
+            this.panTop.Controls.Add(this.tlpSub);
             this.panTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.panTop.Location = new System.Drawing.Point(2, 2);
             this.panTop.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             this.panTop.Name = "panTop";
             this.panTop.Size = new System.Drawing.Size(1450, 75);
             this.panTop.TabIndex = 25;
+            // 
+            // btnEmail
+            // 
+            this.btnEmail.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnEmail.Image = ((System.Drawing.Image)(resources.GetObject("btnEmail.Image")));
+            this.btnEmail.Location = new System.Drawing.Point(1247, 40);
+            this.btnEmail.Name = "btnEmail";
+            this.btnEmail.Size = new System.Drawing.Size(128, 25);
+            this.btnEmail.TabIndex = 568;
+            this.btnEmail.Text = "Send Email";
+            this.btnEmail.Visible = false;
+            this.btnEmail.Click += new System.EventHandler(this.btnEmail_Click);
             // 
             // txtPIC
             // 
@@ -306,37 +348,37 @@
             // 
             this.chart1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.chart1.BorderOptions.Color = System.Drawing.Color.White;
-            xyDiagram3.AxisX.Label.Angle = -30;
-            xyDiagram3.AxisX.Label.Font = new System.Drawing.Font("Calibri", 12.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            xyDiagram3.AxisX.Label.TextColor = System.Drawing.Color.Black;
-            xyDiagram3.AxisX.Tickmarks.MinorVisible = false;
-            xyDiagram3.AxisX.Tickmarks.Visible = false;
-            xyDiagram3.AxisX.Visibility = DevExpress.Utils.DefaultBoolean.True;
-            xyDiagram3.AxisX.VisibleInPanesSerializable = "-1";
-            constantLine3.AxisValueSerializable = "9";
-            constantLine3.Color = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            constantLine3.LineStyle.DashStyle = DevExpress.XtraCharts.DashStyle.Dash;
-            constantLine3.LineStyle.Thickness = 4;
-            constantLine3.Name = "Constant Line 1";
-            constantLine3.Title.Alignment = DevExpress.XtraCharts.ConstantLineTitleAlignment.Far;
-            constantLine3.Title.Font = new System.Drawing.Font("Calibri", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            constantLine3.Title.Text = "Target: 90%";
-            constantLine3.Title.TextColor = System.Drawing.Color.Red;
-            xyDiagram3.AxisY.ConstantLines.AddRange(new DevExpress.XtraCharts.ConstantLine[] {
-            constantLine3});
-            xyDiagram3.AxisY.GridLines.Color = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
-            xyDiagram3.AxisY.GridLines.LineStyle.DashStyle = DevExpress.XtraCharts.DashStyle.Dash;
-            xyDiagram3.AxisY.Label.Font = new System.Drawing.Font("Calibri", 12.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            xyDiagram3.AxisY.Label.TextColor = System.Drawing.Color.Black;
-            xyDiagram3.AxisY.Label.TextPattern = "{V:0}%";
-            xyDiagram3.AxisY.Tickmarks.MinorVisible = false;
-            xyDiagram3.AxisY.Tickmarks.Visible = false;
-            xyDiagram3.AxisY.Title.Text = "Unit: Times";
-            xyDiagram3.AxisY.Title.TextColor = System.Drawing.Color.Yellow;
-            xyDiagram3.AxisY.VisibleInPanesSerializable = "-1";
-            xyDiagram3.DefaultPane.BackColor = System.Drawing.Color.White;
-            xyDiagram3.DefaultPane.BorderVisible = false;
-            this.chart1.Diagram = xyDiagram3;
+            xyDiagram1.AxisX.Label.Angle = -30;
+            xyDiagram1.AxisX.Label.Font = new System.Drawing.Font("Calibri", 12.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            xyDiagram1.AxisX.Label.TextColor = System.Drawing.Color.Black;
+            xyDiagram1.AxisX.Tickmarks.MinorVisible = false;
+            xyDiagram1.AxisX.Tickmarks.Visible = false;
+            xyDiagram1.AxisX.Visibility = DevExpress.Utils.DefaultBoolean.True;
+            xyDiagram1.AxisX.VisibleInPanesSerializable = "-1";
+            constantLine1.AxisValueSerializable = "9";
+            constantLine1.Color = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            constantLine1.LineStyle.DashStyle = DevExpress.XtraCharts.DashStyle.Dash;
+            constantLine1.LineStyle.Thickness = 4;
+            constantLine1.Name = "Constant Line 1";
+            constantLine1.Title.Alignment = DevExpress.XtraCharts.ConstantLineTitleAlignment.Far;
+            constantLine1.Title.Font = new System.Drawing.Font("Calibri", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            constantLine1.Title.Text = "Target: 90%";
+            constantLine1.Title.TextColor = System.Drawing.Color.Red;
+            xyDiagram1.AxisY.ConstantLines.AddRange(new DevExpress.XtraCharts.ConstantLine[] {
+            constantLine1});
+            xyDiagram1.AxisY.GridLines.Color = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            xyDiagram1.AxisY.GridLines.LineStyle.DashStyle = DevExpress.XtraCharts.DashStyle.Dash;
+            xyDiagram1.AxisY.Label.Font = new System.Drawing.Font("Calibri", 12.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            xyDiagram1.AxisY.Label.TextColor = System.Drawing.Color.Black;
+            xyDiagram1.AxisY.Label.TextPattern = "{V:0}%";
+            xyDiagram1.AxisY.Tickmarks.MinorVisible = false;
+            xyDiagram1.AxisY.Tickmarks.Visible = false;
+            xyDiagram1.AxisY.Title.Text = "Unit: Times";
+            xyDiagram1.AxisY.Title.TextColor = System.Drawing.Color.Yellow;
+            xyDiagram1.AxisY.VisibleInPanesSerializable = "-1";
+            xyDiagram1.DefaultPane.BackColor = System.Drawing.Color.White;
+            xyDiagram1.DefaultPane.BorderVisible = false;
+            this.chart1.Diagram = xyDiagram1;
             this.chart1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.chart1.Legend.AlignmentHorizontal = DevExpress.XtraCharts.LegendAlignmentHorizontal.Center;
             this.chart1.Legend.AlignmentVertical = DevExpress.XtraCharts.LegendAlignmentVertical.BottomOutside;
@@ -352,20 +394,20 @@
             this.chart1.Location = new System.Drawing.Point(0, 0);
             this.chart1.Margin = new System.Windows.Forms.Padding(3, 6, 3, 3);
             this.chart1.Name = "chart1";
-            sideBySideBarSeriesLabel3.BackColor = System.Drawing.Color.White;
-            sideBySideBarSeriesLabel3.Border.Visibility = DevExpress.Utils.DefaultBoolean.True;
-            sideBySideBarSeriesLabel3.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            sideBySideBarSeriesLabel3.LineVisibility = DevExpress.Utils.DefaultBoolean.True;
-            sideBySideBarSeriesLabel3.Position = DevExpress.XtraCharts.BarSeriesLabelPosition.Center;
-            sideBySideBarSeriesLabel3.TextColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            sideBySideBarSeriesLabel3.TextPattern = "{V:#,0.#} %";
-            series3.Label = sideBySideBarSeriesLabel3;
-            series3.LabelsVisibility = DevExpress.Utils.DefaultBoolean.True;
-            series3.Name = "Over temp Quantity";
-            sideBySideBarSeriesView3.Color = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(112)))), ((int)(((byte)(192)))));
-            series3.View = sideBySideBarSeriesView3;
+            sideBySideBarSeriesLabel1.BackColor = System.Drawing.Color.White;
+            sideBySideBarSeriesLabel1.Border.Visibility = DevExpress.Utils.DefaultBoolean.True;
+            sideBySideBarSeriesLabel1.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            sideBySideBarSeriesLabel1.LineVisibility = DevExpress.Utils.DefaultBoolean.True;
+            sideBySideBarSeriesLabel1.Position = DevExpress.XtraCharts.BarSeriesLabelPosition.Center;
+            sideBySideBarSeriesLabel1.TextColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            sideBySideBarSeriesLabel1.TextPattern = "{V:#,0.#} %";
+            series1.Label = sideBySideBarSeriesLabel1;
+            series1.LabelsVisibility = DevExpress.Utils.DefaultBoolean.True;
+            series1.Name = "Over temp Quantity";
+            sideBySideBarSeriesView1.Color = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(112)))), ((int)(((byte)(192)))));
+            series1.View = sideBySideBarSeriesView1;
             this.chart1.SeriesSerializable = new DevExpress.XtraCharts.Series[] {
-        series3};
+        series1};
             this.chart1.Size = new System.Drawing.Size(1804, 480);
             this.chart1.TabIndex = 3;
             // 
@@ -597,7 +639,7 @@
             this.cboDate.Properties.AppearanceDropDown.Options.UseFont = true;
             this.cboDate.Properties.BeforeEditValue = null;
             this.cboDate.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
-            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Glyph, "", 20, true, true, false, DevExpress.XtraEditors.ImageLocation.MiddleCenter, ((System.Drawing.Image)(resources.GetObject("resource.Buttons"))), new DevExpress.Utils.KeyShortcut(System.Windows.Forms.Keys.None), serializableAppearanceObject5, serializableAppearanceObject6, serializableAppearanceObject7, serializableAppearanceObject8, "", null, null, true)});
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Glyph, "", 20, true, true, false, DevExpress.XtraEditors.ImageLocation.MiddleCenter, ((System.Drawing.Image)(resources.GetObject("resource.Buttons"))), new DevExpress.Utils.KeyShortcut(System.Windows.Forms.Keys.None), serializableAppearanceObject1, serializableAppearanceObject2, serializableAppearanceObject3, serializableAppearanceObject4, "", null, null, true)});
             this.cboDate.Properties.CalendarTimeProperties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
             this.cboDate.Properties.LookAndFeel.SkinName = "Office 2010 Blue";
@@ -671,32 +713,32 @@
             this.chartData.BorderOptions.Visibility = DevExpress.Utils.DefaultBoolean.False;
             this.chartData.CacheToMemory = true;
             this.chartData.CrosshairEnabled = DevExpress.Utils.DefaultBoolean.Default;
-            xyDiagram4.AxisX.Label.Angle = -45;
-            xyDiagram4.AxisX.Label.Font = new System.Drawing.Font("Calibri", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            xyDiagram4.AxisX.Title.Font = new System.Drawing.Font("Calibri", 12.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            xyDiagram4.AxisX.Title.Text = "Plant";
-            xyDiagram4.AxisX.Title.TextColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
-            xyDiagram4.AxisX.Title.Visibility = DevExpress.Utils.DefaultBoolean.True;
-            xyDiagram4.AxisX.VisibleInPanesSerializable = "-1";
-            constantLine4.AxisValueSerializable = "8";
-            constantLine4.Color = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            constantLine4.LineStyle.DashStyle = DevExpress.XtraCharts.DashStyle.Dash;
-            constantLine4.LineStyle.Thickness = 4;
-            constantLine4.Name = "Constant Line 1";
-            constantLine4.Title.Alignment = DevExpress.XtraCharts.ConstantLineTitleAlignment.Far;
-            constantLine4.Title.Font = new System.Drawing.Font("Calibri", 12.75F, System.Drawing.FontStyle.Bold);
-            constantLine4.Title.Text = "Target: 90%";
-            constantLine4.Title.TextColor = System.Drawing.Color.Red;
-            xyDiagram4.AxisY.ConstantLines.AddRange(new DevExpress.XtraCharts.ConstantLine[] {
-            constantLine4});
-            xyDiagram4.AxisY.Label.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            xyDiagram4.AxisY.Label.TextPattern = "{V:#,#}";
-            xyDiagram4.AxisY.Title.Font = new System.Drawing.Font("Calibri", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            xyDiagram4.AxisY.Title.Text = "Rate (%)";
-            xyDiagram4.AxisY.Title.TextColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(32)))), ((int)(((byte)(96)))));
-            xyDiagram4.AxisY.Title.Visibility = DevExpress.Utils.DefaultBoolean.True;
-            xyDiagram4.AxisY.VisibleInPanesSerializable = "-1";
-            this.chartData.Diagram = xyDiagram4;
+            xyDiagram2.AxisX.Label.Angle = -45;
+            xyDiagram2.AxisX.Label.Font = new System.Drawing.Font("Calibri", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            xyDiagram2.AxisX.Title.Font = new System.Drawing.Font("Calibri", 12.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            xyDiagram2.AxisX.Title.Text = "Plant";
+            xyDiagram2.AxisX.Title.TextColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
+            xyDiagram2.AxisX.Title.Visibility = DevExpress.Utils.DefaultBoolean.True;
+            xyDiagram2.AxisX.VisibleInPanesSerializable = "-1";
+            constantLine2.AxisValueSerializable = "8";
+            constantLine2.Color = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            constantLine2.LineStyle.DashStyle = DevExpress.XtraCharts.DashStyle.Dash;
+            constantLine2.LineStyle.Thickness = 4;
+            constantLine2.Name = "Constant Line 1";
+            constantLine2.Title.Alignment = DevExpress.XtraCharts.ConstantLineTitleAlignment.Far;
+            constantLine2.Title.Font = new System.Drawing.Font("Calibri", 12.75F, System.Drawing.FontStyle.Bold);
+            constantLine2.Title.Text = "Target: 90%";
+            constantLine2.Title.TextColor = System.Drawing.Color.Red;
+            xyDiagram2.AxisY.ConstantLines.AddRange(new DevExpress.XtraCharts.ConstantLine[] {
+            constantLine2});
+            xyDiagram2.AxisY.Label.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            xyDiagram2.AxisY.Label.TextPattern = "{V:#,#}";
+            xyDiagram2.AxisY.Title.Font = new System.Drawing.Font("Calibri", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            xyDiagram2.AxisY.Title.Text = "Rate (%)";
+            xyDiagram2.AxisY.Title.TextColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(32)))), ((int)(((byte)(96)))));
+            xyDiagram2.AxisY.Title.Visibility = DevExpress.Utils.DefaultBoolean.True;
+            xyDiagram2.AxisY.VisibleInPanesSerializable = "-1";
+            this.chartData.Diagram = xyDiagram2;
             this.chartData.Dock = System.Windows.Forms.DockStyle.Fill;
             this.chartData.Legend.AlignmentHorizontal = DevExpress.XtraCharts.LegendAlignmentHorizontal.Center;
             this.chartData.Legend.AlignmentVertical = DevExpress.XtraCharts.LegendAlignmentVertical.TopOutside;
@@ -725,24 +767,24 @@
                 new DevExpress.XtraCharts.PaletteEntry(System.Drawing.Color.Green, System.Drawing.Color.Green),
                 new DevExpress.XtraCharts.PaletteEntry(System.Drawing.Color.Red, System.Drawing.Color.Red)}));
             this.chartData.RuntimeHitTesting = true;
-            sideBySideBarSeriesLabel4.Border.Visibility = DevExpress.Utils.DefaultBoolean.True;
-            sideBySideBarSeriesLabel4.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            sideBySideBarSeriesLabel4.TextPattern = "{V:#,0.#} %";
-            series4.Label = sideBySideBarSeriesLabel4;
-            series4.LabelsVisibility = DevExpress.Utils.DefaultBoolean.True;
-            series4.Name = "CTP (Critical To Process)";
-            sideBySideBarSeriesView4.FillStyle.FillMode = DevExpress.XtraCharts.FillMode.Solid;
-            series4.View = sideBySideBarSeriesView4;
+            sideBySideBarSeriesLabel2.Border.Visibility = DevExpress.Utils.DefaultBoolean.True;
+            sideBySideBarSeriesLabel2.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            sideBySideBarSeriesLabel2.TextPattern = "{V:#,0.#} %";
+            series2.Label = sideBySideBarSeriesLabel2;
+            series2.LabelsVisibility = DevExpress.Utils.DefaultBoolean.True;
+            series2.Name = "CTP (Critical To Process)";
+            sideBySideBarSeriesView2.FillStyle.FillMode = DevExpress.XtraCharts.FillMode.Solid;
+            series2.View = sideBySideBarSeriesView2;
             this.chartData.SeriesSerializable = new DevExpress.XtraCharts.Series[] {
-        series4};
+        series2};
             this.chartData.Size = new System.Drawing.Size(1448, 380);
             this.chartData.TabIndex = 206;
-            chartTitle2.Font = new System.Drawing.Font("Calibri", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            chartTitle2.Indent = 0;
-            chartTitle2.Text = "Multi Skill Data Analysis";
-            chartTitle2.Visibility = DevExpress.Utils.DefaultBoolean.False;
+            chartTitle1.Font = new System.Drawing.Font("Calibri", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            chartTitle1.Indent = 0;
+            chartTitle1.Text = "Multi Skill Data Analysis";
+            chartTitle1.Visibility = DevExpress.Utils.DefaultBoolean.False;
             this.chartData.Titles.AddRange(new DevExpress.XtraCharts.ChartTitle[] {
-            chartTitle2});
+            chartTitle1});
             this.chartData.CustomDrawCrosshair += new DevExpress.XtraCharts.CustomDrawCrosshairEventHandler(this.chartData_CustomDrawCrosshair);
             this.chartData.CustomDrawAxisLabel += new DevExpress.XtraCharts.CustomDrawAxisLabelEventHandler(this.chartData_CustomDrawAxisLabel);
             this.chartData.MouseClick += new System.Windows.Forms.MouseEventHandler(this.chartData_MouseClick);
@@ -989,6 +1031,161 @@
             this.gridViewEx3.GridControl = this.grdDetail;
             this.gridViewEx3.Name = "gridViewEx3";
             // 
+            // tlpSub
+            // 
+            this.tlpSub.Controls.Add(this.grdSub);
+            this.tlpSub.Location = new System.Drawing.Point(20, 84);
+            this.tlpSub.Name = "tlpSub";
+            this.tlpSub.Size = new System.Drawing.Size(1804, 480);
+            this.tlpSub.TabIndex = 569;
+            // 
+            // grdSub
+            // 
+            this.grdSub.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.grdSub.Location = new System.Drawing.Point(0, 0);
+            this.grdSub.MainView = this.gvwSub;
+            this.grdSub.Name = "grdSub";
+            this.grdSub.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] {
+            this.repositoryItemSpinEditEx5,
+            this.repositoryItemSpinEditEx6,
+            this.repositoryItemSpinEditEx7,
+            this.repositoryItemSpinEditEx8,
+            this.repositoryItemDateEditEx4,
+            this.repositoryItemDateEditEx5,
+            this.repositoryItemDateEditEx6,
+            this.repositoryItemCheckEditEx2});
+            this.grdSub.Size = new System.Drawing.Size(1804, 480);
+            this.grdSub.TabIndex = 521;
+            this.grdSub.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
+            this.gvwSub,
+            this.gridViewEx2});
+            // 
+            // gvwSub
+            // 
+            this.gvwSub.ActionMode = JPlatform.Client.Controls6.ActionMode.View;
+            this.gvwSub.Appearance.FooterPanel.Options.UseTextOptions = true;
+            this.gvwSub.Appearance.FooterPanel.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+            this.gvwSub.BandPanelRowHeight = 30;
+            this.gvwSub.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.Simple;
+            this.gvwSub.GridControl = this.grdSub;
+            this.gvwSub.Name = "gvwSub";
+            this.gvwSub.OptionsCustomization.AllowBandMoving = false;
+            this.gvwSub.OptionsCustomization.AllowColumnMoving = false;
+            this.gvwSub.OptionsCustomization.AllowGroup = false;
+            this.gvwSub.OptionsCustomization.AllowSort = false;
+            this.gvwSub.OptionsPrint.PrintHeader = false;
+            this.gvwSub.OptionsSelection.MultiSelect = true;
+            this.gvwSub.OptionsView.AllowCellMerge = true;
+            this.gvwSub.OptionsView.ColumnAutoWidth = false;
+            this.gvwSub.OptionsView.ShowColumnHeaders = false;
+            this.gvwSub.OptionsView.ShowGroupPanel = false;
+            this.gvwSub.OptionsView.ShowHorizontalLines = DevExpress.Utils.DefaultBoolean.True;
+            this.gvwSub.OptionsView.ShowVerticalLines = DevExpress.Utils.DefaultBoolean.True;
+            this.gvwSub.SaveSPName = null;
+            this.gvwSub.ViewSPName = null;
+            // 
+            // repositoryItemSpinEditEx5
+            // 
+            this.repositoryItemSpinEditEx5.IsFloatValue = true;
+            this.repositoryItemSpinEditEx5.MaxOption = "<=";
+            this.repositoryItemSpinEditEx5.MaxValue = new decimal(new int[] {
+            -1486618624,
+            232830643,
+            0,
+            0});
+            this.repositoryItemSpinEditEx5.MinValue = new decimal(new int[] {
+            -1486618624,
+            232830643,
+            0,
+            -2147483648});
+            this.repositoryItemSpinEditEx5.Name = "repositoryItemSpinEditEx5";
+            // 
+            // repositoryItemSpinEditEx6
+            // 
+            this.repositoryItemSpinEditEx6.IsFloatValue = true;
+            this.repositoryItemSpinEditEx6.MaxOption = "<=";
+            this.repositoryItemSpinEditEx6.MaxValue = new decimal(new int[] {
+            -1486618624,
+            232830643,
+            0,
+            0});
+            this.repositoryItemSpinEditEx6.MinValue = new decimal(new int[] {
+            -1486618624,
+            232830643,
+            0,
+            -2147483648});
+            this.repositoryItemSpinEditEx6.Name = "repositoryItemSpinEditEx6";
+            // 
+            // repositoryItemSpinEditEx7
+            // 
+            this.repositoryItemSpinEditEx7.IsFloatValue = true;
+            this.repositoryItemSpinEditEx7.MaxOption = "<=";
+            this.repositoryItemSpinEditEx7.MaxValue = new decimal(new int[] {
+            -1486618624,
+            232830643,
+            0,
+            0});
+            this.repositoryItemSpinEditEx7.MinValue = new decimal(new int[] {
+            -1486618624,
+            232830643,
+            0,
+            -2147483648});
+            this.repositoryItemSpinEditEx7.Name = "repositoryItemSpinEditEx7";
+            // 
+            // repositoryItemSpinEditEx8
+            // 
+            this.repositoryItemSpinEditEx8.IsFloatValue = true;
+            this.repositoryItemSpinEditEx8.MaxOption = "<=";
+            this.repositoryItemSpinEditEx8.MaxValue = new decimal(new int[] {
+            -1486618624,
+            232830643,
+            0,
+            0});
+            this.repositoryItemSpinEditEx8.MinValue = new decimal(new int[] {
+            -1486618624,
+            232830643,
+            0,
+            -2147483648});
+            this.repositoryItemSpinEditEx8.Name = "repositoryItemSpinEditEx8";
+            // 
+            // repositoryItemDateEditEx4
+            // 
+            this.repositoryItemDateEditEx4.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.repositoryItemDateEditEx4.CalendarTimeProperties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.repositoryItemDateEditEx4.Name = "repositoryItemDateEditEx4";
+            // 
+            // repositoryItemDateEditEx5
+            // 
+            this.repositoryItemDateEditEx5.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.repositoryItemDateEditEx5.CalendarTimeProperties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.repositoryItemDateEditEx5.Name = "repositoryItemDateEditEx5";
+            // 
+            // repositoryItemDateEditEx6
+            // 
+            this.repositoryItemDateEditEx6.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.repositoryItemDateEditEx6.CalendarTimeProperties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.repositoryItemDateEditEx6.Name = "repositoryItemDateEditEx6";
+            // 
+            // repositoryItemCheckEditEx2
+            // 
+            this.repositoryItemCheckEditEx2.Caption = "CheckColumnEdit";
+            this.repositoryItemCheckEditEx2.Name = "repositoryItemCheckEditEx2";
+            this.repositoryItemCheckEditEx2.ValueChecked = "Y";
+            this.repositoryItemCheckEditEx2.ValueGrayed = "N";
+            this.repositoryItemCheckEditEx2.ValueUnchecked = "N";
+            // 
+            // gridViewEx2
+            // 
+            this.gridViewEx2.ActionMode = JPlatform.Client.Controls6.ActionMode.View;
+            this.gridViewEx2.GridControl = this.grdSub;
+            this.gridViewEx2.Name = "gridViewEx2";
+            // 
             // MSKP90020A
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -1010,10 +1207,10 @@
             this.group2.ResumeLayout(false);
             this.group2.PerformLayout();
             this.tlpMain.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(xyDiagram3)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(sideBySideBarSeriesLabel3)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(sideBySideBarSeriesView3)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(series3)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(xyDiagram1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(sideBySideBarSeriesLabel1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(sideBySideBarSeriesView1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(series1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.chart1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.cboGroup.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.cboMonth.Properties.CalendarTimeProperties)).EndInit();
@@ -1030,10 +1227,10 @@
             ((System.ComponentModel.ISupportInitialize)(this.pnSummary)).EndInit();
             this.pnSummary.ResumeLayout(false);
             this.pnChart.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(xyDiagram4)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(sideBySideBarSeriesLabel4)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(sideBySideBarSeriesView4)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(series4)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(xyDiagram2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(sideBySideBarSeriesLabel2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(sideBySideBarSeriesView2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(series2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.chartData)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.panGrid3Base)).EndInit();
             this.panGrid3Base.ResumeLayout(false);
@@ -1056,6 +1253,21 @@
             ((System.ComponentModel.ISupportInitialize)(this.grdDetail)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.gvwDetail)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridViewEx3)).EndInit();
+            this.tlpSub.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.grdSub)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.gvwSub)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemSpinEditEx5)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemSpinEditEx6)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemSpinEditEx7)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemSpinEditEx8)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemDateEditEx4.CalendarTimeProperties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemDateEditEx4)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemDateEditEx5.CalendarTimeProperties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemDateEditEx5)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemDateEditEx6.CalendarTimeProperties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemDateEditEx6)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.repositoryItemCheckEditEx2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.gridViewEx2)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -1112,6 +1324,19 @@
         private JPlatform.Client.Controls6.DateEditEx cboMonthT;
         private JPlatform.Client.Controls6.LabelEx lbDateT;
         private JPlatform.Client.Controls6.LabelEx txtPIC;
+        private DevExpress.XtraEditors.SimpleButton btnEmail;
+        private System.Windows.Forms.Panel tlpSub;
+        private JPlatform.Client.Controls6.GridControlEx grdSub;
+        private JPlatform.Client.Controls6.BandedGridViewEx gvwSub;
+        private JPlatform.Client.Controls6.RepositoryItemSpinEditEx repositoryItemSpinEditEx5;
+        private JPlatform.Client.Controls6.RepositoryItemSpinEditEx repositoryItemSpinEditEx6;
+        private JPlatform.Client.Controls6.RepositoryItemSpinEditEx repositoryItemSpinEditEx7;
+        private JPlatform.Client.Controls6.RepositoryItemSpinEditEx repositoryItemSpinEditEx8;
+        private JPlatform.Client.Controls6.RepositoryItemDateEditEx repositoryItemDateEditEx4;
+        private JPlatform.Client.Controls6.RepositoryItemDateEditEx repositoryItemDateEditEx5;
+        private JPlatform.Client.Controls6.RepositoryItemDateEditEx repositoryItemDateEditEx6;
+        private JPlatform.Client.Controls6.RepositoryItemCheckEditEx repositoryItemCheckEditEx2;
+        private JPlatform.Client.Controls6.GridViewEx gridViewEx2;
     }
 }
 

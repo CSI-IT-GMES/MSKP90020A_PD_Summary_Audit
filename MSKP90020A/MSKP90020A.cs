@@ -50,6 +50,8 @@ namespace CSI.GMES.KP
 
             SetExportExcel();
             createFolder();
+
+            gvwSub.RowCellStyle += gvwSub_RowCellStyle;
         }
 
         private void SetExportExcel()
@@ -61,6 +63,14 @@ namespace CSI.GMES.KP
             gvwSummary.AppearancePrint.BandPanel.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
             gvwSummary.AppearancePrint.BandPanel.Font = new Font("Calibri", 14F, FontStyle.Bold);
             gvwSummary.AppearancePrint.BandPanel.BackColor = Color.FromArgb(180, 198, 231);
+
+            gvwSub.OptionsPrint.PrintHeader = false;
+            gvwSub.OptionsPrint.AutoWidth = false;
+            gvwSub.OptionsPrint.UsePrintStyles = true;
+
+            gvwSub.AppearancePrint.BandPanel.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
+            gvwSub.AppearancePrint.BandPanel.Font = new Font("Calibri", 14F, FontStyle.Bold);
+            gvwSub.AppearancePrint.BandPanel.BackColor = Color.FromArgb(180, 198, 231);
         }
 
 
@@ -127,6 +137,7 @@ namespace CSI.GMES.KP
                     lbFactory.Location = new Point(206, 8);
                     lbPlant.Visible = false;
                     btnExport.Visible = true;
+                    btnEmail.Visible = true;
 
                     cboFactory.Visible = false;
                     cboFactory.Location = new Point(271, 8);
@@ -135,13 +146,15 @@ namespace CSI.GMES.KP
                     lbDate.Text = "Month";
                     lbDate.Width = 64;
                     btnExport.Location = new Point(590, 13);
+                    btnEmail.Location = new Point(725, 13);
+
                     lbDate.Location = new Point(3, 13);
                     cboDate.Location = new Point(68, 13);
 
-                    lbGreen.Location = new Point(860, 13);
-                    lbYellow.Location = new Point(1022, 13);
-                    lbRed.Location = new Point(1169, 13);
-                    lbBlack.Location = new Point(1316, 13);
+                    lbGreen.Location = new Point(995, 13);
+                    lbYellow.Location = new Point(1157, 13);
+                    lbRed.Location = new Point(1304, 13);
+                    lbBlack.Location = new Point(1451, 13);
 
                     lbGreen.Text = "90% <= Rate <= 100%";
                     lbYellow.Text = "80% <= Rate < 90%";
@@ -158,7 +171,7 @@ namespace CSI.GMES.KP
                     btnConfirm.Location = new Point(888, 8);
 
                     btnUnconfirm.Visible = true;
-                    btnUnconfirm.Location = new Point(725, 13);
+                    btnUnconfirm.Location = new Point(860, 13);
 
                     grpCboType.Visible = true;
                     grpCboType.Location = new Point(410, 10);
@@ -176,6 +189,7 @@ namespace CSI.GMES.KP
                     btnUnconfirm.Visible = false;
                     btnExport.Visible = false;
                     btnExport.Location = new Point(650, 8);
+                    btnEmail.Visible = false;
 
                     cboMonth.Visible = true;
                     cboDate.Visible = false;
@@ -281,6 +295,7 @@ namespace CSI.GMES.KP
 
                 btnUnconfirm.Visible = false;
                 btnUnconfirm.Location = new Point(1004, 8);
+                btnEmail.Visible = false;
 
                 grpCboType.Visible = false;
 
@@ -341,9 +356,9 @@ namespace CSI.GMES.KP
                                     .Distinct();
                             DataTable _dtHead = LINQResultToDataTable(distinctValues).Select("", "").CopyToDataTable();
                             CreateDetailGrid(grdSummary, gvwSummary, _dtHead);
-                            DataTable _dtf = Binding_Data(_dtSource);
+                            DataTable _dtf = Binding_Data(_dtSource, gvwSummary);
                             SetData(grdSummary, _dtf);
-                            Formart_Grid_Summary();
+                            Formart_Grid_Summary(grdSummary, gvwSummary);
                         }
                     }
                     else if (_state.Equals("YEAR"))
@@ -381,9 +396,9 @@ namespace CSI.GMES.KP
                                     .Distinct();
                             DataTable _dtHead = LINQResultToDataTable(distinctValues).Select("", "").CopyToDataTable();
                             CreateDetailGrid(grdSummary, gvwSummary, _dtHead);
-                            DataTable _dtf = Binding_Data(_dtSource);
+                            DataTable _dtf = Binding_Data(_dtSource, gvwSummary);
                             SetData(grdSummary, _dtf);
-                            Formart_Grid_Summary();
+                            Formart_Grid_Summary(grdSummary, gvwSummary);
                         }
                     }
                 }
@@ -464,11 +479,11 @@ namespace CSI.GMES.KP
             }
         }
 
-        public DataTable Binding_Data(DataTable dtSource)
+        public DataTable Binding_Data(DataTable dtSource, BandedGridViewEx gridView)
         {
             try
             {
-                DataTable _dtf = GetDataTable(gvwSummary);
+                DataTable _dtf = GetDataTable(gridView);
                 string _col_nm = "", _distinct_row = "";
 
                 for (int iRow = 0; iRow < dtSource.Rows.Count; iRow++)
@@ -641,39 +656,39 @@ namespace CSI.GMES.KP
             }
         }
 
-        public void Formart_Grid_Summary()
+        public void Formart_Grid_Summary(GridControlEx gridControl, BandedGridViewEx gridView)
         {
             try
             {
-                grdSummary.BeginUpdate();
+                gridControl.BeginUpdate();
 
-                for (int i = 0; i < gvwSummary.Columns.Count; i++)
+                for (int i = 0; i < gridView.Columns.Count; i++)
                 {
-                    gvwSummary.Columns[i].OptionsColumn.AllowEdit = false;
-                    gvwSummary.Columns[i].OptionsColumn.ReadOnly = true;
-                    gvwSummary.Columns[i].OptionsColumn.AllowSort = DefaultBoolean.False;
-                    gvwSummary.Columns[i].OptionsColumn.AllowMerge = DefaultBoolean.False;
+                    gridView.Columns[i].OptionsColumn.AllowEdit = false;
+                    gridView.Columns[i].OptionsColumn.ReadOnly = true;
+                    gridView.Columns[i].OptionsColumn.AllowSort = DefaultBoolean.False;
+                    gridView.Columns[i].OptionsColumn.AllowMerge = DefaultBoolean.False;
 
-                    gvwSummary.Columns[i].AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-                    gvwSummary.Columns[i].AppearanceHeader.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Center;
-                    gvwSummary.Columns[i].AppearanceCell.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
-                    gvwSummary.Columns[i].AppearanceCell.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Center;
-                    gvwSummary.Columns[i].AppearanceCell.TextOptions.WordWrap = WordWrap.Wrap;
-                    gvwSummary.Columns[i].AppearanceCell.Font = new System.Drawing.Font("Calibri", 12, FontStyle.Regular);
+                    gridView.Columns[i].AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+                    gridView.Columns[i].AppearanceHeader.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Center;
+                    gridView.Columns[i].AppearanceCell.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
+                    gridView.Columns[i].AppearanceCell.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Center;
+                    gridView.Columns[i].AppearanceCell.TextOptions.WordWrap = WordWrap.Wrap;
+                    gridView.Columns[i].AppearanceCell.Font = new System.Drawing.Font("Calibri", 12, FontStyle.Regular);
 
-                    if (gvwSummary.Columns[i].FieldName.ToString().Equals("DIV"))
+                    if (gridView.Columns[i].FieldName.ToString().Equals("DIV"))
                     {
-                        gvwSummary.Columns[i].AppearanceCell.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Near;
+                        gridView.Columns[i].AppearanceCell.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Near;
                     }
 
-                    if (!gvwSummary.Columns[i].FieldName.ToString().Equals("DIV") && cboGroup.EditValue.ToString().Equals("A002"))
+                    if (!gridView.Columns[i].FieldName.ToString().Equals("DIV") && cboGroup.EditValue.ToString().Equals("A002"))
                     {
-                        gvwSummary.Columns[i].Width = 85;
+                        gridView.Columns[i].Width = 85;
                     }
                 }
 
-                gvwSummary.RowHeight = 35;
-                grdSummary.EndUpdate();
+                gridView.RowHeight = 35;
+                gridControl.EndUpdate();
             }
             catch (Exception ex)
             {
@@ -1473,83 +1488,71 @@ namespace CSI.GMES.KP
             catch { }
         }
 
+        private void gvwSub_RowCellStyle(object sender, RowCellStyleEventArgs e)
+        {
+            try
+            {
+                if (grdSub.DataSource == null || gvwSub.RowCount < 1) return;
+
+                if (e.RowHandle == gvwSub.RowCount - 1 && !e.Column.FieldName.ToString().Contains("DIV"))
+                {
+                    e.Appearance.BackColor = Color.LightYellow;
+
+                    if (!string.IsNullOrEmpty(e.CellValue.ToString()))
+                    {
+                        double _rateQty = Double.Parse(e.CellValue.ToString());
+
+                        if (_rateQty == 1)
+                        {
+                            e.Appearance.BackColor = Color.Green;
+                            e.Appearance.ForeColor = Color.White;
+                        }
+                    }
+                }
+
+                if (e.RowHandle == gvwSub.RowCount - 2)
+                {
+                    if (!e.Column.FieldName.ToString().Equals("DIV") && !string.IsNullOrEmpty(e.CellValue.ToString()))
+                    {
+                        if (e.CellValue.ToString().Equals("N/A"))
+                        {
+                            e.Appearance.BackColor = Color.Black;
+                            e.Appearance.ForeColor = Color.White;
+                        }
+                        else
+                        {
+                            double _rateQty = Double.Parse(e.CellValue.ToString().Replace("%", ""));
+
+                            if (_rateQty >= 90)
+                            {
+                                e.Appearance.BackColor = Color.Green;
+                                e.Appearance.ForeColor = Color.White;
+                            }
+                            else if (_rateQty >= 80 && _rateQty < 90)
+                            {
+                                e.Appearance.BackColor = Color.Yellow;
+                            }
+                            else if (_rateQty >= 70 && _rateQty < 80)
+                            {
+                                e.Appearance.BackColor = Color.Red;
+                                e.Appearance.ForeColor = Color.White;
+                            }
+                            else
+                            {
+                                e.Appearance.BackColor = Color.Black;
+                                e.Appearance.ForeColor = Color.White;
+                            }
+                        }
+                    }
+                }
+            }
+            catch { }
+        }
+
         private void btnExport_Click(object sender, EventArgs e)
         {
             try
             {
-                //DataTable _dtPermiss = GetData("Q_PERMISS");
-                //if (_dtPermiss == null || _dtPermiss.Rows.Count < 1)
-                //{
-                //    MessageBox.Show("Bạn không có quyền thực hiện chức năng này!!!", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                //    return;
-                //}
-
-                //DialogResult dlr = MessageBox.Show("Bạn có muốn Send Email không?", "Save", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-
-                //if (dlr == DialogResult.Yes)
-                //{
-                //    pbProgressShow();
-
-                //    P_MSKP90020A_EMAIL proc = new P_MSKP90020A_EMAIL();
-                //    DataTable dtDataSet = null;
-                //    dtDataSet = proc.SetParamData(dtDataSet, "Q", cboMonth.yyyymm);
-
-                //    ResultSet rs = CommonCallQuery(dtDataSet, proc.ProcName, proc.GetParamInfo(), false, 90000, "", true);
-                //    if (rs == null || rs.ResultDataSet == null || rs.ResultDataSet.Tables.Count == 0 || rs.ResultDataSet.Tables[0].Rows.Count == 0)
-                //    {
-                //        MessageBoxW("Send failed!", IconType.Warning);
-                //        return;
-                //    }
-
-                //    DataSet dsData = rs.ResultDataSet;
-                //    DataTable dtData = dsData.Tables[0];
-                //    DataTable dtChart = dsData.Tables[1];
-                //    DataTable dtAvg = dsData.Tables[2];
-                //    DataTable dtHtml = dsData.Tables[3];
-
-                //    if (dtData.Rows.Count == 0)
-                //    {
-                //        MessageBoxW("Send failed!", IconType.Warning);
-                //        return;
-                //    }
-
-                //    string _month = dtData.Rows[0]["MM"].ToString();
-                //    string SubjectName = "PD Final Result";
-                //    string htmlReturn = GetHtml(dtData, dtHtml, dtAvg);
-                //    if (htmlReturn == "") return;
-
-                //    /////Image List
-                //    List<string> imgList = new List<string>();
-                //    string[] _col_field = { "A001", "A002" };
-
-                //    for (int iCount = 0; iCount < _col_field.Length; iCount++)
-                //    {
-                //        DataTable dtGroup = dtChart.Select("OPTION_CD = '" + _col_field[iCount] + "'", "").CopyToDataTable();
-                //        string picName = "";
-
-                //        if (dtGroup != null && dtGroup.Rows.Count > 0)
-                //        {
-                //            bool bChart1 = LoadDataChart(dtGroup);
-                //            if (!bChart1) return;
-                //            picName = "LEAN_PD_" + _col_field[iCount];
-                //            CaptureControl(tlpMain, picName);
-                //            imgList.Add(picName);
-                //        }
-                //    }
-
-                //    bool _result = CreateMail(SubjectName, htmlReturn, imgList, "", "", "huynh.it@changshininc.com");
-                //    pbProgressHide();
-
-                //    if (_result)
-                //    {
-                //        MessageBoxW("Send successfully!", IconType.Information);
-                //    }
-                //    else
-                //    {
-                //        MessageBoxW("Send failed!", IconType.Warning);
-                //    }
-                //}
-
                 if (grdSummary.DataSource == null || gvwSummary.RowCount <= 0) return;
 
                 ////////////////////////
@@ -1602,7 +1605,7 @@ namespace CSI.GMES.KP
                     ////////////
                     Format_Excel(filePath, imgList);
                     gvwSummary.OptionsView.AllowCellMerge = true;
-                    Formart_Grid_Summary();
+                    Formart_Grid_Summary(grdSummary, gvwSummary);
                 }
             }
             catch (Exception ex)
@@ -1612,7 +1615,7 @@ namespace CSI.GMES.KP
             }
         }
 
-        public void Format_Excel(string filePath, List<string> imgList)
+        public void Format_Excel(string filePath, List<string> imgList, bool _isEmail = false)
         {
             try
             {
@@ -1666,18 +1669,18 @@ namespace CSI.GMES.KP
                     ws.Rows[row].RowHeight = 80;
                 }
 
-                for (int iCol = 2; iCol <= colCount; iCol++)
-                {
-                    ws.Columns[iCol].AutoFit();
-                }
+                //for (int iCol = 2; iCol <= colCount; iCol++)
+                //{
+                //    ws.Columns[iCol].AutoFit();
+                //}
 
                 for (int j = 0; j < colCount; j++)
                 {
-                    ws.Cells[3, j].Value = ws.Cells[3, j].Value + "%";
+                    ws.Cells[3, j].Value = ws.Cells[3, j].Value + (_isEmail ? "" : "%");
                 }
 
                 ////// Thêm 3 dòng vào đầu trang (hàng 0)
-                ws.Rows.Insert(0, 25);
+                ws.Rows.Insert(0, _isEmail ? 21 : 25);
 
                 ////// Thêm image
                 if (imgList != null)
@@ -1704,8 +1707,8 @@ namespace CSI.GMES.KP
                     );
 
                     // chỉnh kích thước nếu cần
-                    picture.Width = 3000;
-                    picture.Height = 1500;
+                    picture.Width = _isEmail ? 2000: 3000;
+                    picture.Height = _isEmail ? 1300 : 1500;
                 }
 
                 //////////
@@ -1797,7 +1800,7 @@ namespace CSI.GMES.KP
             }
         }
 
-        private bool CreateMail(string Subject, string htmlBody, List<string> imgList, string RecipEmail, string MailCC, string MailBCC)
+        private bool CreateMail(string Subject, string htmlBody, List<string> imgList, List<string> fileList, string RecipEmail, string MailCC, string MailBCC)
         {
             try
             {
@@ -1862,6 +1865,37 @@ namespace CSI.GMES.KP
                     mailItem.HTMLBody = htmlBody;
                 }
 
+                // Add attached files
+                if (fileList != null && fileList.Count > 0)
+                {
+                    foreach (string file in fileList)
+                    {
+                        if (string.IsNullOrWhiteSpace(file))
+                            continue;
+
+                        string filePath = file;
+
+                        // Nếu chỉ truyền tên file thì lấy từ Desktop
+                        if (!Path.IsPathRooted(filePath))
+                        {
+                            filePath = Path.Combine(
+                                Environment.GetFolderPath(Environment.SpecialFolder.Desktop),
+                                filePath
+                            );
+                        }
+
+                        if (File.Exists(filePath))
+                        {
+                            mailItem.Attachments.Add(
+                                filePath,
+                                Outlook.OlAttachmentType.olByValue,
+                                Type.Missing,
+                                Path.GetFileName(filePath)
+                            );
+                        }
+                    }
+                }
+
                 mailItem.HTMLBody = htmlBody;
                 mailItem.Importance = Microsoft.Office.Interop.Outlook.OlImportance.olImportanceHigh;
                 mailItem.Send();
@@ -1884,125 +1918,125 @@ namespace CSI.GMES.KP
 
                 string htmlTotal = "";
 
-                for (int iRow = 0; iRow < arg_Avg.Rows.Count; iRow++)
-                {
-                    string htmlAvg = arg_DtHtml.Rows[0]["TEXT7"].ToString();
-                    htmlAvg = htmlAvg.Replace("{GRP_NM}", arg_Avg.Rows[iRow]["GRP_NM"].ToString());
-                    htmlAvg = htmlAvg.Replace("{LINE_LIST}", arg_Avg.Rows[iRow]["LINE_LIST"].ToString());
-                    htmlAvg = htmlAvg.Replace("{AVG_GROUP}", arg_Avg.Rows[iRow]["TOTAL_AVG"].ToString());
-                    htmlAvg = htmlAvg.Replace("{AVG_LINE}", arg_Avg.Rows[iRow]["QTY"].ToString());
+                //for (int iRow = 0; iRow < arg_Avg.Rows.Count; iRow++)
+                //{
+                //    string htmlAvg = arg_DtHtml.Rows[0]["TEXT7"].ToString();
+                //    htmlAvg = htmlAvg.Replace("{GRP_NM}", arg_Avg.Rows[iRow]["GRP_NM"].ToString());
+                //    htmlAvg = htmlAvg.Replace("{LINE_LIST}", arg_Avg.Rows[iRow]["LINE_LIST"].ToString());
+                //    htmlAvg = htmlAvg.Replace("{AVG_GROUP}", arg_Avg.Rows[iRow]["TOTAL_AVG"].ToString());
+                //    htmlAvg = htmlAvg.Replace("{AVG_LINE}", arg_Avg.Rows[iRow]["QTY"].ToString());
 
-                    htmlTotal += htmlAvg;
-                }
-                htmlReturn = htmlReturn.Replace("{ttotal}", htmlTotal);
+                //    htmlTotal += htmlAvg;
+                //}
+                //htmlReturn = htmlReturn.Replace("{ttotal}", htmlTotal);
 
-                string _distinct_row = "", _columnHtml = "", _distinct_div = "", _row_html = "";
-                string _headType = "", _bodyType = "";
+                //string _distinct_row = "", _columnHtml = "", _distinct_div = "", _row_html = "";
+                //string _headType = "", _bodyType = "";
 
-                for (int iRow = 0; iRow < arg_DtData.Rows.Count; iRow++)
-                {
-                    if (!_distinct_row.Equals(arg_DtData.Rows[iRow]["OPTION_CD"].ToString()))
-                    {
-                        _distinct_row = arg_DtData.Rows[iRow]["OPTION_CD"].ToString();
+                //for (int iRow = 0; iRow < arg_DtData.Rows.Count; iRow++)
+                //{
+                //    if (!_distinct_row.Equals(arg_DtData.Rows[iRow]["OPTION_CD"].ToString()))
+                //    {
+                //        _distinct_row = arg_DtData.Rows[iRow]["OPTION_CD"].ToString();
 
-                        string htmlTableHead = arg_DtHtml.Rows[0]["TEXT2"].ToString();
-                        htmlTableHead = htmlTableHead.Replace("{GRP_NM}", arg_DtData.Rows[iRow]["GRP_NM"].ToString());
+                //        string htmlTableHead = arg_DtHtml.Rows[0]["TEXT2"].ToString();
+                //        htmlTableHead = htmlTableHead.Replace("{GRP_NM}", arg_DtData.Rows[iRow]["GRP_NM"].ToString());
 
-                        DataTable dtGroup = arg_DtData.Select("OPTION_CD = '" + _distinct_row + "'", "").CopyToDataTable();
+                //        DataTable dtGroup = arg_DtData.Select("OPTION_CD = '" + _distinct_row + "'", "").CopyToDataTable();
 
-                        if (dtGroup != null && dtGroup.Rows.Count > 0)
-                        {
-                            /////Table Header
-                            var distinctValues = dtGroup.AsEnumerable()
-                                .Select(row => new
-                                {
-                                    ORD = row.Field<decimal>("ORD"),
-                                    LINE_CD = row.Field<string>("LINE_CD"),
-                                    LINE_NM = row.Field<string>("LINE_NM"),
-                                })
-                                 .Distinct().OrderBy(r => r.ORD);
-                            DataTable _dtHead = LINQResultToDataTable(distinctValues).Select("", "").CopyToDataTable();
-                            string htmlHead = "";
+                //        if (dtGroup != null && dtGroup.Rows.Count > 0)
+                //        {
+                //            /////Table Header
+                //            var distinctValues = dtGroup.AsEnumerable()
+                //                .Select(row => new
+                //                {
+                //                    ORD = row.Field<decimal>("ORD"),
+                //                    LINE_CD = row.Field<string>("LINE_CD"),
+                //                    LINE_NM = row.Field<string>("LINE_NM"),
+                //                })
+                //                 .Distinct().OrderBy(r => r.ORD);
+                //            DataTable _dtHead = LINQResultToDataTable(distinctValues).Select("", "").CopyToDataTable();
+                //            string htmlHead = "";
 
-                            for (int iCount = 0; iCount < _dtHead.Rows.Count; iCount++)
-                            {
-                                _columnHtml = arg_DtHtml.Rows[0]["TEXT3"].ToString();
-                                _columnHtml = _columnHtml.Replace("{LINE_NM}", string.Format("{0}", _dtHead.Rows[iCount]["LINE_NM"].ToString()));
-                                htmlHead += _columnHtml;
-                            }
+                //            for (int iCount = 0; iCount < _dtHead.Rows.Count; iCount++)
+                //            {
+                //                _columnHtml = arg_DtHtml.Rows[0]["TEXT3"].ToString();
+                //                _columnHtml = _columnHtml.Replace("{LINE_NM}", string.Format("{0}", _dtHead.Rows[iCount]["LINE_NM"].ToString()));
+                //                htmlHead += _columnHtml;
+                //            }
 
-                            htmlTableHead = htmlTableHead.Replace("{tPlant}", htmlHead);
+                //            htmlTableHead = htmlTableHead.Replace("{tPlant}", htmlHead);
 
-                            ///////Table Row
-                            string htmlOther = "", htmlCell = "";
-                            string htmlTableRow = "";
+                //            ///////Table Row
+                //            string htmlOther = "", htmlCell = "";
+                //            string htmlTableRow = "";
 
-                            for (int iCount = 0; iCount < dtGroup.Rows.Count; iCount++)
-                            {
-                                if (!_distinct_div.Equals(dtGroup.Rows[iCount]["DIV"].ToString()))
-                                {
-                                    _distinct_div = dtGroup.Rows[iCount]["DIV"].ToString();
+                //            for (int iCount = 0; iCount < dtGroup.Rows.Count; iCount++)
+                //            {
+                //                if (!_distinct_div.Equals(dtGroup.Rows[iCount]["DIV"].ToString()))
+                //                {
+                //                    _distinct_div = dtGroup.Rows[iCount]["DIV"].ToString();
 
-                                    if (!string.IsNullOrEmpty(htmlOther) && !string.IsNullOrEmpty(_row_html))
-                                    {
-                                        _row_html = _row_html.Replace("{tRow}", htmlOther);
-                                        htmlTableRow += _row_html;
-                                    }
+                //                    if (!string.IsNullOrEmpty(htmlOther) && !string.IsNullOrEmpty(_row_html))
+                //                    {
+                //                        _row_html = _row_html.Replace("{tRow}", htmlOther);
+                //                        htmlTableRow += _row_html;
+                //                    }
 
-                                    htmlOther = "";
-                                    _row_html = arg_DtHtml.Rows[0]["TEXT4"].ToString();
-                                    _row_html = _row_html.Replace("{DIV}", dtGroup.Rows[iCount]["DIV"].ToString());
-                                }
+                //                    htmlOther = "";
+                //                    _row_html = arg_DtHtml.Rows[0]["TEXT4"].ToString();
+                //                    _row_html = _row_html.Replace("{DIV}", dtGroup.Rows[iCount]["DIV"].ToString());
+                //                }
 
-                                if (_distinct_div.ToUpper().Equals("RANK"))
-                                {
-                                    htmlCell = arg_DtHtml.Rows[0]["TEXT6"].ToString();
-                                    htmlCell = htmlCell.Replace("{ALIGN}", "center");
-                                }
-                                else
-                                {
-                                    htmlCell = arg_DtHtml.Rows[0]["TEXT5"].ToString();
-                                    if (_distinct_div.Contains("%"))
-                                    {
-                                        htmlCell = htmlCell.Replace("{ALIGN}", "center");
-                                    }
-                                    else
-                                    {
-                                        htmlCell = htmlCell.Replace("{ALIGN}", "right");
-                                    }
-                                }
+                //                if (_distinct_div.ToUpper().Equals("RANK"))
+                //                {
+                //                    htmlCell = arg_DtHtml.Rows[0]["TEXT6"].ToString();
+                //                    htmlCell = htmlCell.Replace("{ALIGN}", "center");
+                //                }
+                //                else
+                //                {
+                //                    htmlCell = arg_DtHtml.Rows[0]["TEXT5"].ToString();
+                //                    if (_distinct_div.Contains("%"))
+                //                    {
+                //                        htmlCell = htmlCell.Replace("{ALIGN}", "center");
+                //                    }
+                //                    else
+                //                    {
+                //                        htmlCell = htmlCell.Replace("{ALIGN}", "right");
+                //                    }
+                //                }
 
-                                htmlCell = htmlCell.Replace("{QTY}", dtGroup.Rows[iCount]["QTY"].ToString());
-                                htmlCell = htmlCell.Replace("{COLOR}", dtGroup.Rows[iCount]["STATUS"].ToString());
+                //                htmlCell = htmlCell.Replace("{QTY}", dtGroup.Rows[iCount]["QTY"].ToString());
+                //                htmlCell = htmlCell.Replace("{COLOR}", dtGroup.Rows[iCount]["STATUS"].ToString());
 
-                                htmlOther += htmlCell;
+                //                htmlOther += htmlCell;
 
-                                if (iCount.Equals(dtGroup.Rows.Count - 1))
-                                {
-                                    _row_html = _row_html.Replace("{tRow}", htmlOther);
-                                    htmlTableRow += _row_html;
-                                }
-                            }
+                //                if (iCount.Equals(dtGroup.Rows.Count - 1))
+                //                {
+                //                    _row_html = _row_html.Replace("{tRow}", htmlOther);
+                //                    htmlTableRow += _row_html;
+                //                }
+                //            }
 
-                            ////
-                            switch (_distinct_row)
-                            {
-                                case "A001":
-                                    _headType = "thead1";
-                                    _bodyType = "tbody1";
-                                    break;
-                                case "A002":
-                                    _headType = "thead2";
-                                    _bodyType = "tbody2";
-                                    break;
-                                default:
-                                    break;
-                            }
-                            htmlReturn = htmlReturn.Replace("{" + _headType + "}", htmlTableHead);
-                            htmlReturn = htmlReturn.Replace("{" + _bodyType + "}", htmlTableRow);
-                        }
-                    }
-                }
+                //            ////
+                //            switch (_distinct_row)
+                //            {
+                //                case "A001":
+                //                    _headType = "thead1";
+                //                    _bodyType = "tbody1";
+                //                    break;
+                //                case "A002":
+                //                    _headType = "thead2";
+                //                    _bodyType = "tbody2";
+                //                    break;
+                //                default:
+                //                    break;
+                //            }
+                //            htmlReturn = htmlReturn.Replace("{" + _headType + "}", htmlTableHead);
+                //            htmlReturn = htmlReturn.Replace("{" + _bodyType + "}", htmlTableRow);
+                //        }
+                //    }
+                //}
 
                 return htmlReturn;
             }
@@ -2178,6 +2212,247 @@ namespace CSI.GMES.KP
                 }
             }
             catch { }
+        }
+
+        private void btnEmail_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                DataTable _dtPermiss = GetData("Q_PERMISS");
+                DataTable _dtTo = GetData("Q_TO");
+                DataTable _dtCC = GetData("Q_CC");
+
+                if (_dtPermiss == null || _dtPermiss.Rows.Count < 1)
+                {
+                    MessageBox.Show("Bạn không có quyền thực hiện chức năng này!!!", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                string toList = (_dtTo == null || _dtTo.Rows.Count < 1) ? "" : string.Join(";",
+                    _dtTo.AsEnumerable()
+                      .Select(row => row["CODE"].ToString().Trim())
+                      .Where(x => !string.IsNullOrEmpty(x))
+                );
+                string ccList = (_dtCC == null || _dtCC.Rows.Count < 1) ? "" : string.Join(";",
+                    _dtCC.AsEnumerable()
+                      .Select(row => row["CODE"].ToString().Trim())
+                      .Where(x => !string.IsNullOrEmpty(x))
+                );
+
+                DialogResult dlr = MessageBox.Show("Bạn có muốn Send Email không?", "Save", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+                if (dlr == DialogResult.Yes)
+                {
+                    pbProgressShow();
+
+                    P_MSKP90020A_EMAIL proc = new P_MSKP90020A_EMAIL();
+                    DataTable dtDataSet = null;
+                    dtDataSet = proc.SetParamData(dtDataSet, "Q", cboMonth.yyyymm);
+
+                    ResultSet rs = CommonCallQuery(dtDataSet, proc.ProcName, proc.GetParamInfo(), false, 90000, "", true);
+                    if (rs == null || rs.ResultDataSet == null || rs.ResultDataSet.Tables.Count == 0 || rs.ResultDataSet.Tables[0].Rows.Count == 0)
+                    {
+                        MessageBoxW("Send failed!", IconType.Warning);
+                        return;
+                    }
+
+                    DataSet dsData = rs.ResultDataSet;
+                    DataTable dtData = dsData.Tables[0];
+                    DataTable dtChart = dsData.Tables[1];
+                    DataTable dtAvg = dsData.Tables[2];
+                    DataTable dtHtml = dsData.Tables[3];
+
+                    if (dtData.Rows.Count == 0)
+                    {
+                        MessageBoxW("Send failed!", IconType.Warning);
+                        return;
+                    }
+
+                    string _month = dtData.Rows[0]["MM"].ToString();
+                    string SubjectName = "Kết quả kiểm tra triển khai chính sách (PD) tháng " + dtData.Rows[0]["MMYYYY"].ToString();
+                    string htmlReturn = GetHtml(dtData, dtHtml, dtAvg);
+                    if (htmlReturn == "") return;
+
+                    /////Image List
+                    List<string> imgList = new List<string>();
+                    string[] _col_field = { "A001", "A002", "A003", "A004" };
+                    string[] _col_caption = { "Workshop", "Support/Admin", "Workshop", "Support/Admin" };
+
+                    for (int iCount = 0; iCount < _col_field.Length; iCount++)
+                    {
+                        DataTable dtGroup = dtChart.Select("OPTION_CD = '" + _col_field[iCount] + "'", "").CopyToDataTable();
+                        string picName = "";
+
+                        if (dtGroup != null && dtGroup.Rows.Count > 0)
+                        {
+                            bool bChart1 = LoadDataChart(dtGroup);
+                            if (!bChart1) return;
+                            picName = "LEAN_PD_" + _col_field[iCount];
+                            CaptureControl(tlpMain, picName);
+                            imgList.Add(picName);
+                        }
+                    }
+
+                    /////Excel List
+                    List<string> excelList = new List<string>();
+                    List<string> subImgList = new List<string>();
+                    string fileName = "";
+
+                    for (int iCount = 0; iCount < _col_field.Length; iCount++)
+                    {
+                        DataTable dtGroup = dtData.Select("OPTION_CD = '" + _col_field[iCount] + "'", "").CopyToDataTable();
+                        if (dtGroup != null && dtGroup.Rows.Count > 0)
+                        {
+                            subImgList = imgList.Where(x => x.Contains(_col_field[iCount])).ToList();
+                            fileName = ExcelControl(dtGroup, subImgList, _col_field[iCount]);
+                            excelList.Add(fileName);
+                        }
+                    }
+
+                    /////Excel Final List
+                    List<string> finalExcelList = new List<string>();
+                    string _date = dtData.Rows[0]["YYYYMM"].ToString();
+
+                    //// Create an instance of SaveFileDialog
+                    string fileNameA = "PD Result (" + _date + ").xlsx";
+                    string fileNameB = "PD Long Thanh Result (" + _date + ").xlsx";
+                    string filePathA = Path.Combine(folderPath, fileNameA);
+                    string filePathB = Path.Combine(folderPath, fileNameB);
+
+                    string file_A001 = excelList.FirstOrDefault(x => x.Contains("A001"));
+                    string file_A002 = excelList.FirstOrDefault(x => x.Contains("A002"));
+                    string file_A003 = excelList.FirstOrDefault(x => x.Contains("A003"));
+                    string file_A004 = excelList.FirstOrDefault(x => x.Contains("A004"));
+
+                    bool resultA = CombineExcel(file_A001, file_A002, filePathA);
+                    bool resultB = CombineExcel(file_A003, file_A004, filePathB);
+
+                    if (!resultA || !resultB)
+                    {
+                        MessageBoxW("Send failed!", IconType.Warning);
+                        return;
+                    }
+
+                    finalExcelList.Add(filePathA);
+                    finalExcelList.Add(filePathB);
+
+                    //bool _result = CreateMail(SubjectName, htmlReturn, imgList, finalExcelList, "dien.it@changshininc.com", "huynh.it@changshininc.com;dien.it@changshininc.com", "huynh.it@changshininc.com");
+                    bool _result = CreateMail(SubjectName, htmlReturn, imgList, finalExcelList, toList, ccList, "huynh.it@changshininc.com");
+                    pbProgressHide();
+
+                    if (_result)
+                    {
+                        MessageBoxW("Send successfully!", IconType.Information);
+                    }
+                    else
+                    {
+                        MessageBoxW("Send failed!", IconType.Warning);
+                    }
+                }
+            }
+            catch { }
+        }
+
+        private bool CombineExcel(string _file1, string _file2, string _finalPath)
+        {
+            try
+            {
+                // Mở File 1
+                Workbook workbook1 = new Workbook();
+                workbook1.LoadDocument(_file1);
+
+                // Mở File 2
+                Workbook workbook2 = new Workbook();
+                workbook2.LoadDocument(_file2);
+
+                // Lấy Sheet 1 của File 2
+                Worksheet sourceSheet = workbook2.Worksheets["Sheet 1"];
+
+                // Lấy hoặc tạo Sheet 2 của File 1
+                Worksheet targetSheet = workbook1.Worksheets.Add("Sheet 2");
+
+                // Copy the first sheet of the source workbook into destination workbook
+                workbook1.Worksheets[1].CopyFrom(workbook2.Worksheets[0]);
+
+                workbook1.Worksheets[0].Name = "Workshop";
+                workbook1.Worksheets[1].Name = "Support & Admin";
+                workbook1.Worksheets.ActiveWorksheet = workbook1.Worksheets[0];
+
+                //// Lưu lại File 1
+                workbook1.SaveDocument(_finalPath, DocumentFormat.Xlsx);
+                return true;
+            }
+            catch (Exception ex){
+                return false;
+            }
+        }
+
+        private string ExcelControl(DataTable _dtSource, List<string> imgList, string _code)
+        {
+            try
+            {
+                if (_dtSource != null && _dtSource.Rows.Count > 0)
+                {
+                    var distinctValues = _dtSource.AsEnumerable()
+                            .Select(row => new
+                            {
+                                GRP_NM = row.Field<string>("GRP_NM"),
+                                LINE_CD = row.Field<string>("LINE_CD"),
+                                LINE_NM = row.Field<string>("LINE_NM"),
+                            })
+                            .Distinct();
+                    DataTable _dtHead = LINQResultToDataTable(distinctValues).Select("", "").CopyToDataTable();
+                    CreateDetailGrid(grdSub, gvwSub, _dtHead);
+                    DataTable _dtf = Binding_Data(_dtSource, gvwSub);
+                    SetData(grdSub, _dtf);
+                    Formart_Grid_Summary(grdSub, gvwSub);
+
+                    //////////////////////////
+                    string _date = _dtSource.Rows[0]["YYYYMM"].ToString();
+                    string fileName = _code + " PD Result (" + _date + ").xlsx";
+
+                    //// Create an instance of SaveFileDialog
+                    string filePath = Path.Combine(
+                        folderPath,
+                        fileName
+                    );
+
+                    //////////////////////
+                    gvwSub.OptionsPrint.AutoWidth = false;
+                    gvwSub.OptionsPrint.UsePrintStyles = true;
+                    gvwSub.AppearancePrint.BandPanel.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
+                    gvwSub.AppearancePrint.BandPanel.Font = new Font("Tahoma", 8F, FontStyle.Bold);
+                    gvwSub.AppearancePrint.BandPanel.BackColor = Color.FromArgb(192, 192, 192);
+                    gvwSub.AppearancePrint.BandPanel.ForeColor = Color.Blue;
+                    gvwSub.BandPanelRowHeight = 30;
+                    gvwSub.RowHeight = 25;
+                    gvwSub.OptionsView.AllowCellMerge = false;
+
+                    XlsxExportOptionsEx exportOptions = new XlsxExportOptionsEx
+                    {
+                        ExportType = ExportType.WYSIWYG, // Giữ định dạng giống như đang hiển thị trên lưới
+                        SheetName = "Sheet 1",
+                        ShowColumnHeaders = DevExpress.Utils.DefaultBoolean.False,
+                        // TextExportMode = TextExportMode.Text
+                        // Thêm các thiết lập khác (nếu cần)
+                    };
+                    grdSub.ExportToXlsx(filePath, exportOptions);
+
+                    ////////////
+                    Format_Excel(filePath, imgList, true);
+                    gvwSub.OptionsView.AllowCellMerge = true;
+
+                    return filePath;
+                }
+                else
+                {
+                    return "";
+                }
+            }
+            catch (Exception ex)
+            {
+                return "";
+            }
         }
 
         #endregion
