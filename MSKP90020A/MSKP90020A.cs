@@ -2339,8 +2339,8 @@ namespace CSI.GMES.KP
                     finalExcelList.Add(filePathA);
                     finalExcelList.Add(filePathB);
 
-                    bool _result = CreateMail(SubjectName, htmlReturn, imgList, finalExcelList, "huynh.it@changshininc.com", "huynh.it@changshininc.com;", "huynh.it@changshininc.com");
-                    //bool _result = CreateMail(SubjectName, htmlReturn, imgList, finalExcelList, toList, ccList, "huynh.it@changshininc.com");
+                    //bool _result = CreateMail(SubjectName, htmlReturn, imgList, finalExcelList, "huynh.it@changshininc.com", "huynh.it@changshininc.com;", "huynh.it@changshininc.com");
+                    bool _result = CreateMail(SubjectName, htmlReturn, imgList, finalExcelList, toList, ccList, "huynh.it@changshininc.com");
                     pbProgressHide();
 
                     if (_result)
