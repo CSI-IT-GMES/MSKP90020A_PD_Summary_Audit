@@ -2275,8 +2275,11 @@ namespace CSI.GMES.KP
 
                     /////Image List
                     List<string> imgList = new List<string>();
-                    string[] _col_field = { "A001", "A002", "A003", "A004" };
-                    string[] _col_caption = { "Workshop", "Support/Admin", "Workshop", "Support/Admin" };
+                    //string[] _col_field = { "A001", "A002", "A003", "A004" };
+                    //string[] _col_caption = { "Workshop", "Support/Admin", "Workshop", "Support/Admin" };
+
+                    string[] _col_field = { "A001", "A002", "A003" };
+                    string[] _col_caption = { "Workshop", "Support/Admin", "Workshop" };
 
                     for (int iCount = 0; iCount < _col_field.Length; iCount++)
                     {
@@ -2336,8 +2339,8 @@ namespace CSI.GMES.KP
                     finalExcelList.Add(filePathA);
                     finalExcelList.Add(filePathB);
 
-                    //bool _result = CreateMail(SubjectName, htmlReturn, imgList, finalExcelList, "dien.it@changshininc.com", "huynh.it@changshininc.com;dien.it@changshininc.com", "huynh.it@changshininc.com");
-                    bool _result = CreateMail(SubjectName, htmlReturn, imgList, finalExcelList, toList, ccList, "huynh.it@changshininc.com");
+                    bool _result = CreateMail(SubjectName, htmlReturn, imgList, finalExcelList, "huynh.it@changshininc.com", "huynh.it@changshininc.com;", "huynh.it@changshininc.com");
+                    //bool _result = CreateMail(SubjectName, htmlReturn, imgList, finalExcelList, toList, ccList, "huynh.it@changshininc.com");
                     pbProgressHide();
 
                     if (_result)
@@ -2360,6 +2363,16 @@ namespace CSI.GMES.KP
                 // Mở File 1
                 Workbook workbook1 = new Workbook();
                 workbook1.LoadDocument(_file1);
+
+                // Nếu File 2 không tồn tại: chỉ lưu File 1
+                if (!File.Exists(_file2))
+                {
+                    workbook1.Worksheets[0].Name = "Workshop";
+                    workbook1.Worksheets.ActiveWorksheet = workbook1.Worksheets[0];
+
+                    workbook1.SaveDocument(_finalPath, DocumentFormat.Xlsx);
+                    return true;
+                }
 
                 // Mở File 2
                 Workbook workbook2 = new Workbook();
